@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimalisasi Google Workspace untuk SMK</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Mengatur font default */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Mengatur smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Kustomisasi scrollbar (opsional, tapi menambah estetika) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; /* slate-900 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6; /* blue-500 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #60a5fa; /* blue-400 */
+        }
+        /* Style untuk tab aktif */
+        .tab-btn.active {
+            background-color: #facc15; /* yellow-400 */
+            color: #1e293b; /* slate-800 */
+        }
+        /* Style untuk tombol akordion aktif */
+        .accordion-btn.active {
+            background-color: #334155; /* slate-700 */
+        }
+        .accordion-btn.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100">
+
+    <!-- HEADER & NAVIGASI -->
+    <header class="bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 shadow-lg">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white hover:text-yellow-400 transition-colors">
+                SMK G-Suite
+            </a>
+            
+            <!-- Tombol Menu Mobile -->
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+
+            <!-- Menu Navigasi -->
+            <div id="menu-links" class="hidden absolute md:static top-16 left-0 w-full md:w-auto bg-slate-800 md:bg-transparent md:flex flex-col md:flex-row md:items-center space-y-2 md:space-y-0 md:space-x-6 p-4 md:p-0 shadow-md md:shadow-none">
+                <a href="#pendahuluan" class="text-slate-200 hover:text-yellow-400 transition-colors font-medium">Pendahuluan</a>
+                <a href="#drive" class="text-slate-200 hover:text-yellow-400 transition-colors font-medium">Drive</a>
+                <a href="#sheets" class="text-slate-200 hover:text-yellow-400 transition-colors font-medium">Sheets</a>
+                <a href="#forms" class="text-slate-200 hover:text-yellow-400 transition-colors font-medium">Forms</a>
+                <a href="#docs" class="text-slate-200 hover:text-yellow-400 transition-colors font-medium">Docs & Slides</a>
+                <a href="#sinergi" class="text-slate-200 hover:text-yellow-400 transition-colors font-medium">Sinergi</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- BAGIAN I: PENDAHULUAN (Slide 1-3) -->
+        <section id="pendahuluan" class="min-h-screen flex flex-col items-center justify-center text-center px-6 py-20 bg-cover bg-center" style="background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 1)), url('https://placehold.co/1920x1080/0f172a/3b82f6?text=SMK+Digital');">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight">
+                Siap Kerja Digital!
+            </h1>
+            <p class="text-2xl md:text-3xl font-semibold text-yellow-400 mt-4 mb-8">
+                Menguasai Google Workspace untuk Kompetensi Vokasi (SMK)
+            </p>
+            <p class="text-lg md:text-xl text-slate-300 max-w-3xl mb-12">
+                Kita tidak hanya belajar alat, tapi kita sedang membangun skill yang wajib ada di Revolusi Industri 4.0.
+            </p>
+            <a href="#kenapa" class="bg-yellow-400 text-slate-900 font-bold py-3 px-8 rounded-lg text-lg hover:bg-yellow-300 transition-all transform hover:scale-105 shadow-lg">
+                Mulai Jelajahi
+            </a>
+        </section>
+
+        <!-- BAGIAN I Lanjutan: 4 Skill & 5 Pilar -->
+        <section id="kenapa" class="py-20 px-6 container mx-auto">
+            <!-- 4 Skill Kunci -->
+            <h2 class="text-4xl font-bold text-center mb-12">
+                Kenapa Kami Harus Peduli? <span class="text-yellow-400">4 Skill Kunci</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+                <!-- Card Skill 1 -->
+                <div class="bg-slate-800 p-8 rounded-xl shadow-2xl border border-slate-700 transform hover:scale-105 hover:border-blue-500 transition-all duration-300">
+                    <div class="text-blue-400 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-2.37M17 20H7m10 0v-2c0-1.657-1.343-3-3-3s-3 1.343-3 3v2m6 0H7m10 0h2v-2a3 3 0 00-3-3h-4a3 3 0 00-3 3v2H7m10 0V9a4 4 0 00-8 0v11m0 0H7"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Kolaborasi</h3>
+                    <p class="text-slate-300">Kerja tim proyek secara real-time, di mana saja, kapan saja.</p>
+                </div>
+                <!-- Card Skill 2 -->
+                <div class="bg-slate-800 p-8 rounded-xl shadow-2xl border border-slate-700 transform hover:scale-105 hover:border-blue-500 transition-all duration-300">
+                    <div class="text-blue-400 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Literasi Data</h3>
+                    <p class="text-slate-300">Membaca, mengolah, dan menganalisis angka untuk mengambil keputusan.</p>
+                </div>
+                <!-- Card Skill 3 -->
+                <div class="bg-slate-800 p-8 rounded-xl shadow-2xl border border-slate-700 transform hover:scale-105 hover:border-blue-500 transition-all duration-300">
+                    <div class="text-blue-400 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Manajemen Proyek</h3>
+                    <p class="text-slate-300">Mengatur semua tugas, aset digital, dan timeline proyek dengan rapi.</p>
+                </div>
+                <!-- Card Skill 4 -->
+                <div class="bg-slate-800 p-8 rounded-xl shadow-2xl border border-slate-700 transform hover:scale-105 hover:border-blue-500 transition-all duration-300">
+                    <div class="text-blue-400 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Aksesibilitas</h3>
+                    <p class="text-slate-300">Bekerja dari mana saja, kapan saja, dan dari perangkat apa saja (HP, Tablet, PC).</p>
+                </div>
+            </div>
+
+            <!-- 5 Pilar G-Suite -->
+            <h2 class="text-4xl font-bold text-center mb-12">
+                Alat Wajib Kita: <span class="text-yellow-400">Ekosistem Digital</span>
+            </h2>
+            <div class="flex flex-wrap justify-center gap-8">
+                <div class="flex flex-col items-center p-4">
+                    <img src="https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_48dp.png" alt="Google Drive" class="w-16 h-16 mb-2">
+                    <span class="font-semibold text-lg">Drive</span>
+                </div>
+                <div class="flex flex-col items-center p-4">
+                    <img src="https://ssl.gstatic.com/images/branding/product/1x/docs_2020q4_48dp.png" alt="Google Docs" class="w-16 h-16 mb-2">
+                    <span class="font-semibold text-lg">Docs</span>
+                </div>
+                <div class="flex flex-col items-center p-4">
+                    <img src="https://ssl.gstatic.com/images/branding/product/1x/sheets_2020q4_48dp.png" alt="Google Sheets" class="w-16 h-16 mb-2">
+                    <span class="font-semibold text-lg">Sheets</span>
+                </div>
+                <div class="flex flex-col items-center p-4">
+                    <img src="https://ssl.gstatic.com/images/branding/product/1x/forms_2020q4_48dp.png" alt="Google Forms" class="w-16 h-16 mb-2">
+                    <span class="font-semibold text-lg">Forms</span>
+                </div>
+                <div class="flex flex-col items-center p-4">
+                    <img src="https://ssl.gstatic.com/images/branding/product/1x/slides_2020q4_48dp.png" alt="Google Slides" class="w-16 h-16 mb-2">
+                    <span class="font-semibold text-lg">Slides</span>
+                </div>
+            </div>
+            <p class="text-center text-slate-400 mt-6 text-lg">
+                Semua terintegrasi, aman, dan menjadi fondasi pekerjaan Anda.
+            </p>
+        </section>
+
+        <!-- BAGIAN II: GOOGLE DRIVE (Slide 4-5) -->
+        <section id="drive" class="py-20 px-6 bg-slate-800">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12">
+                    Google Drive: <span class="text-yellow-400">Fondasi Aset Digital</span>
+                </h2>
+                
+                <!-- Navigasi Tab Interaktif -->
+                <div class="flex justify-center space-x-2 md:space-x-4 mb-8" id="drive-tabs">
+                    <button data-tab="drive-tab-1" class="tab-btn active font-semibold py-3 px-6 rounded-lg transition-all duration-300">
+                        Kantor Paperless
+                    </button>
+                    <button data-tab="drive-tab-2" class="tab-btn text-slate-300 hover:bg-slate-700 font-semibold py-3 px-6 rounded-lg transition-all duration-300">
+                        Manajemen Izin
+                    </button>
+                </div>
+
+                <!-- Konten Tab -->
+                <div id="drive-panels" class="max-w-4xl mx-auto">
+                    <!-- Konten Tab 1: Paperless Office -->
+                    <div id="drive-tab-1" class="tab-content bg-slate-900 p-8 md:p-12 rounded-lg shadow-xl">
+                        <h3 class="text-3xl font-bold mb-6 text-yellow-400">Drive Bersama vs. Drive Saya</h3>
+                        <p class="text-lg text-slate-300 mb-6">
+                            Pahami perbedaan kunci untuk keberlanjutan proyek Anda.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-slate-800 p-6 rounded-lg border border-red-500">
+                                <h4 class="text-xl font-semibold mb-3 text-red-400">Drive Saya (Individu)</h4>
+                                <ul class="list-disc list-inside text-slate-300 space-y-2">
+                                    <li>Milik individu.</li>
+                                    <li>Jika Anda keluar, file bisa hilang.</li>
+                                    <li>Cocok untuk draf pribadi.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-800 p-6 rounded-lg border border-green-500">
+                                <h4 class="text-xl font-semibold mb-3 text-green-400">Drive Bersama (Institusi/Tim)</h4>
+                                <ul class="list-disc list-inside text-slate-300 space-y-2">
+                                    <li>Milik institusi/tim.</li>
+                                    <li>File tetap ada meski anggota keluar.</li>
+                                    <li>Wajib untuk: Proyek PKL, SOP Lab, Aset Jurusan.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Konten Tab 2: Manajemen Izin -->
+                    <div id="drive-tab-2" class="tab-content bg-slate-900 p-8 md:p-12 rounded-lg shadow-xl hidden">
+                        <h3 class="text-3xl font-bold mb-6 text-yellow-400">Kolaborasi & Keamanan Data</h3>
+                        <p class="text-lg text-slate-300 mb-6">
+                            Pahami siapa bisa melakukan apa terhadap file Anda. Ini krusial.
+                        </p>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-semibold mb-2"><span class="bg-blue-500 text-white px-3 py-1 rounded-md mr-2">Viewer (Pelihat)</span></h4>
+                                <p class="text-slate-300">Hanya bisa melihat atau mengunduh. Tidak bisa mengubah. Cocok untuk berbagi SOP, daftar nilai, atau materi bacaan.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-2"><span class="bg-green-500 text-white px-3 py-1 rounded-md mr-2">Commenter (Pengomentar)</span></h4>
+                                <p class="text-slate-300">Bisa melihat dan memberi komentar/saran, tapi tidak bisa mengedit langsung. Cocok untuk proses revisi dari guru atau mentor.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-2"><span class="bg-yellow-500 text-white px-3 py-1 rounded-md mr-2">Editor (Editor)</span></h4>
+                                <p class="text-slate-300">Bisa mengedit, menerima/menolak saran, dan berbagi file. Hanya berikan ke anggota tim inti Anda.</p>
+                            </div>
+                        </div>
+                        <div class="mt-8 bg-blue-900/50 p-6 rounded-lg border border-blue-700">
+                            <h4 class="text-xl font-bold text-blue-300 mb-2">🌟 Tips SMK Pro: Akses Offline</h4>
+                            <p class="text-slate-200">Kerja di bengkel atau lab dengan sinyal lemah? Aktifkan <span class="font-bold text-white">Akses Offline</span> di pengaturan Drive agar Anda tetap bisa mengerjakan laporan tanpa koneksi internet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN III: GOOGLE SHEETS (Slide 6-8) -->
+        <section id="sheets" class="py-20 px-6">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12">
+                    Google Sheets: <span class="text-yellow-400">Otomasi & Analisis Data</span>
+                </h2>
+                
+                <!-- Akordion Interaktif -->
+                <div class="max-w-4xl mx-auto space-y-4" id="sheets-accordion">
+                    <!-- Item 1 -->
+                    <div>
+                        <button class="accordion-btn w-full flex justify-between items-center text-left bg-slate-800 hover:bg-slate-700 p-6 rounded-lg transition-all duration-300">
+                            <span class="text-2xl font-semibold text-white">Administrasi Praktis (Hemat Waktu)</span>
+                            <span class="accordion-icon text-yellow-400 text-3xl font-bold transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content hidden bg-slate-800/50 p-6 rounded-b-lg border-t border-slate-700">
+                            <ul class="list-disc list-inside text-slate-300 space-y-3 text-lg">
+                                <li><span class="font-semibold text-white">Daftar Nilai Otomatis:</span> Gunakan rumus `AVERAGE`, `SUM`, dan `RANK` untuk menghitung rata-rata dan peringkat kelas secara instan.</li>
+                                <li><span class="font-semibold text-white">Rekap Absensi:</span> Gunakan <span class="font-mono text-yellow-400">Validasi Data</span> (Dropdown 'Hadir', 'Sakit', 'Izin') untuk memastikan konsistensi isian.</li>
+                                <li><span class="font-semibold text-white">Manfaat:</span> Guru bisa fokus pada praktik kejuruan, bukan administrasi manual yang memakan waktu.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div>
+                        <button class="accordion-btn w-full flex justify-between items-center text-left bg-slate-800 hover:bg-slate-700 p-6 rounded-lg transition-all duration-300">
+                            <span class="text-2xl font-semibold text-white">Proyek Siswa Kejuruan (Siap Industri)</span>
+                            <span class="accordion-icon text-yellow-400 text-3xl font-bold transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content hidden bg-slate-800/50 p-6 rounded-b-lg border-t border-slate-700">
+                            <ul class="list-disc list-inside text-slate-300 space-y-3 text-lg">
+                                <li><span class="font-semibold text-white">Manajemen Inventaris Bengkel:</span> Catat semua alat, jumlah, dan kondisi. Gunakan <span class="font-mono text-yellow-400">Filter</span> untuk cepat menemukan alat yang 'Rusak' atau 'Perlu Diganti'.</li>
+                                <li><span class="font-semibold text-white">Anggaran Proyek:</span> Latih literasi finansial dengan membuat anggaran proyek (misal: proyek konstruksi, event, atau pembuatan produk). Gunakan template anggaran untuk melacak pengeluaran vs. bujet.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div>
+                        <button class="accordion-btn w-full flex justify-between items-center text-left bg-slate-800 hover:bg-slate-700 p-6 rounded-lg transition-all duration-300">
+                            <span class="text-2xl font-semibold text-white">Deep Dive: Formula Wajib</span>
+                            <span class="accordion-icon text-yellow-400 text-3xl font-bold transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content hidden bg-slate-800/50 p-6 rounded-b-lg border-t border-slate-700">
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="text-xl font-bold text-yellow-400">VLOOKUP</h4>
+                                    <p class="text-slate-300 mb-2">Untuk mencari data di tabel lain. Sangat berguna!</p>
+                                    <p class="text-slate-400 mb-2">Contoh: Mencari harga suku cadang berdasarkan kode produknya.</p>
+                                    <pre class="bg-slate-900 p-3 rounded-md text-yellow-300 overflow-x-auto"><code>=VLOOKUP(KodeProduk, TabelHarga, 2, FALSE)</code></pre>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-yellow-400">QUERY</h4>
+                                    <p class="text-slate-300 mb-2">Seperti "Google Search" untuk data Anda. Sangat kuat untuk memfilter dan mengurutkan data kompleks.</p>
+                                    <p class="text-slate-400 mb-2">Contoh: Menampilkan semua siswa dari jurusan 'TKR' dengan nilai UKK di atas 85.</p>
+                                    <pre class="bg-slate-900 p-3 rounded-md text-yellow-300 overflow-x-auto"><code>=QUERY(DataNilai, "SELECT * WHERE B = 'TKR' AND C > 85")</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN IV: GOOGLE FORMS (Slide 9-10) -->
+        <section id="forms" class="py-20 px-6 bg-slate-800">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12">
+                    Google Forms: <span class="text-yellow-400">Gerbang Pengumpulan Data</span>
+                </h2>
+                
+                <!-- Navigasi Tab Interaktif -->
+                <div class="flex justify-center space-x-2 md:space-x-4 mb-8" id="forms-tabs">
+                    <button data-tab="forms-tab-1" class="tab-btn active font-semibold py-3 px-6 rounded-lg transition-all duration-300">
+                        Kuis & Survei
+                    </button>
+                    <button data-tab="forms-tab-2" class="tab-btn text-slate-300 hover:bg-slate-700 font-semibold py-3 px-6 rounded-lg transition-all duration-300">
+                        Data Pipeline
+                    </button>
+                </div>
+
+                <!-- Konten Tab -->
+                <div id="forms-panels" class="max-w-4xl mx-auto">
+                    <!-- Konten Tab 1: Kuis & Survei -->
+                    <div id="forms-tab-1" class="tab-content bg-slate-900 p-8 md:p-12 rounded-lg shadow-xl">
+                        <h3 class="text-3xl font-bold mb-6 text-yellow-400">Pengumpulan Data Terstruktur</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-slate-800 p-6 rounded-lg border border-blue-600">
+                                <h4 class="text-xl font-semibold mb-3 text-blue-300">1. Kuis & Penilaian</h4>
+                                <p class="text-slate-300">Gunakan fitur <span class="font-bold text-white">"Jadikan Kuis"</span> untuk membuat ulangan harian. Tetapkan skor otomatis dan berikan umpan balik instan ke siswa setelah mereka selesai.</p>
+                            </div>
+                            <div class="bg-slate-800 p-6 rounded-lg border border-green-600">
+                                <h4 class="text-xl font-semibold mb-3 text-green-300">2. Survei PKL & Industri</h4>
+                                <p class="text-slate-300">Kumpulkan umpan balik terstruktur dari mitra industri tempat siswa PKL. Data ini sangat berharga untuk evaluasi program kejuruan.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Konten Tab 2: Data Pipeline -->
+                    <div id="forms-tab-2" class="tab-content bg-slate-900 p-8 md:p-12 rounded-lg shadow-xl hidden">
+                        <h3 class="text-3xl font-bold mb-6 text-yellow-400">Otomasi Alur Kerja: Forms → Sheets</h3>
+                        <p class="text-lg text-slate-300 mb-8">
+                            Ini adalah sihirnya. Anda tidak perlu lagi merekap data secara manual.
+                        </p>
+                        <div class="flex flex-col md:flex-row items-center justify-center space-y-6 md:space-y-0 md:space-x-8">
+                            <div class="flex flex-col items-center text-center p-6 bg-slate-800 rounded-lg">
+                                <img src="https://ssl.gstatic.com/images/branding/product/1x/forms_2020q4_48dp.png" alt="Google Forms" class="w-16 h-16 mb-2">
+                                <span class="font-semibold text-lg">Google Forms</span>
+                                <p class="text-sm text-slate-400">(Data Dimasukkan)</p>
+                            </div>
+                            
+                            <svg class="w-16 h-16 text-yellow-400 transform md:rotate-0 rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+
+                            <div class="flex flex-col items-center text-center p-6 bg-slate-800 rounded-lg">
+                                <img src="https://ssl.gstatic.com/images/branding/product/1x/sheets_2020q4_48dp.png" alt="Google Sheets" class="w-16 h-16 mb-2">
+                                <span class="font-semibold text-lg">Google Sheets</span>
+                                <p class="text-sm text-slate-400">(Data Terekap Otomatis)</p>
+                            </div>
+                        </div>
+                        <p class="text-center text-slate-200 text-lg mt-8">
+                            Data bersih dan siap diolah (pakai VLOOKUP/QUERY) saat itu juga!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN V: DOCS & SLIDES (Slide 11-12) -->
+        <section id="docs" class="py-20 px-6">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12">
+                    Docs & Slides: <span class="text-yellow-400">Kolaborasi & Presentasi</span>
+                </h2>
+                <div class="grid lg:grid-cols-2 gap-12 items-start">
+                    <!-- Kolom Google Docs -->
+                    <div class="bg-slate-800 p-8 rounded-xl shadow-2xl border border-slate-700">
+                        <div class="flex items-center mb-4">
+                            <img src="https://ssl.gstatic.com/images/branding/product/1x/docs_2020q4_48dp.png" alt="Google Docs" class="w-12 h-12 mr-3">
+                            <h3 class="text-3xl font-bold text-white">Docs: Laporan Tanpa Konflik Versi</h3>
+                        </div>
+                        <p class="text-slate-300 mb-6 text-lg">Lupakan "Revisi_Final_v3_FIX_Benar.docx". Bekerja bersamaan di satu file yang sama.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="text-green-400 mr-3 mt-1">✔</span>
+                                <p><span class="font-semibold text-white">Kolaborasi Real-time:</span> Lihat kursor teman Anda mengetik di paragraf yang berbeda. Edit bersamaan tanpa takut salah versi.</p>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-400 mr-3 mt-1">✔</span>
+                                <p><span class="font-semibold text-white">Akuntabilitas (Riwayat Versi):</span> Guru bisa melihat siapa berkontribusi di bagian mana dan kapan. Penting untuk penilaian kerja kelompok.</p>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-400 mr-3 mt-1">✔</span>
+                                <p><span class="font-semibold text-white">Umpan Balik (Komentar & Saran):</span> Beri masukan spesifik dengan <span class="font-mono text-yellow-400">@mention</span> teman atau guru Anda untuk meminta perbaikan.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Kolom Google Slides -->
+                    <div class="bg-slate-800 p-8 rounded-xl shadow-2xl border border-slate-700">
+                        <div class="flex items-center mb-4">
+                            <img src="https://ssl.gstatic.com/images/branding/product/1x/slides_2020q4_48dp.png" alt="Google Slides" class="w-12 h-12 mr-3">
+                            <h3 class="text-3xl font-bold text-white">Slides: Presentasi Interaktif</h3>
+                        </div>
+                        <p class="text-slate-300 mb-6 text-lg">Bukan sekadar presentasi biasa. Libatkan audiens Anda saat defense proyek atau presentasi PKL.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="text-yellow-400 mr-3 mt-1">★</span>
+                                <p><span class="font-semibold text-white">Tips Desain Profesional:</span> Gunakan template yang ada, tambahkan GIF, dan gunakan teknik <span class="font-mono text-yellow-400">Masking Gambar</span> agar slide terlihat profesional.</p>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-yellow-400 mr-3 mt-1">★</span>
+                                <p><span class="font-semibold text-white">Fitur Interaktif Wajib: Live Q&A:</span> Saat presentasi, audiens (termasuk penguji) bisa mengirimkan pertanyaan lewat HP mereka ke link yang tampil di layar. Sangat profesional!</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- BAGIAN VI: SINERGI (Slide 13) -->
+        <section id="sinergi" class="py-20 px-6 bg-slate-800 text-center">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12">
+                    Sinergi Kunci: <span class="text-yellow-400">Alur Kerja Proyek SMK</span>
+                </h2>
+                <p class="text-lg text-slate-300 max-w-3xl mx-auto mb-12">
+                    Inilah gambaran besar bagaimana semua alat ini bekerja bersama dalam satu alur kerja proyek yang ideal.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center items-center flex-wrap gap-4 md:gap-0">
+                    <div class="p-4 bg-slate-700 rounded-lg shadow-lg">
+                        <span class="text-lg font-semibold">Tugas Proyek</span>
+                    </div>
+                    <span class="text-yellow-400 text-2xl mx-3 transform rotate-90 md:rotate-0">➔</span>
+                    <div class="p-4 bg-slate-700 rounded-lg shadow-lg">
+                        <span class="text-lg font-semibold">Aset di Drive</span>
+                    </div>
+                    <span class="text-yellow-400 text-2xl mx-3 transform rotate-90 md:rotate-0">➔</span>
+                    <div class="p-4 bg-slate-700 rounded-lg shadow-lg">
+                        <span class="text-lg font-semibold">Laporan di Docs</span>
+                    </div>
+                    <span class="text-yellow-400 text-2xl mx-3 transform rotate-90 md:rotate-0">➔</span>
+                    <div class="p-4 bg-slate-700 rounded-lg shadow-lg">
+                        <span class="text-lg font-semibold">Survei di Forms</span>
+                    </div>
+                    <span class="text-yellow-400 text-2xl mx-3 transform rotate-90 md:rotate-0">➔</span>
+                    <div class="p-4 bg-slate-700 rounded-lg shadow-lg">
+                        <span class="text-lg font-semibold">Data di Sheets</span>
+                    </div>
+                    <span class="text-yellow-400 text-2xl mx-3 transform rotate-90 md:rotate-0">➔</span>
+                    <div class="p-4 bg-yellow-400 text-slate-900 rounded-lg shadow-lg">
+                        <span class="text-lg font-bold">Hasil di Slides</span>
+                    </div>
+                </div>
+                <p class="text-2xl font-semibold text-white mt-12">
+                    Semua diatur dan dikumpulkan melalui <span class="text-green-400">Google Classroom</span> sebagai hub utama.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 py-8 text-center">
+        <p class="text-slate-400">Dibuat dengan 💙 untuk Siswa SMK Indonesia.</p>
+        <p class="text-slate-500 text-sm mt-2">Materi presentasi diadaptasi untuk web interaktif.</p>
+    </footer>
+
+
+    <script>
+        // --- Skrip untuk Menu Mobile ---
+        const menuBtn = document.getElementById('menu-btn');
+        const menuLinks = document.getElementById('menu-links');
+        const navLinks = menuLinks.querySelectorAll('a');
+
+        menuBtn.addEventListener('click', () => {
+            menuLinks.classList.toggle('hidden');
+            // Ubah ikon menu (opsional)
+            if (menuLinks.classList.contains('hidden')) {
+                menuBtn.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>`;
+            } else {
+                menuBtn.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+            }
+        });
+
+        // Tutup menu mobile setelah link diklik
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!menuLinks.classList.contains('hidden') && window.innerWidth < 768) {
+                    menuLinks.classList.add('hidden');
+                    menuBtn.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>`;
+                }
+            });
+        });
+
+        // --- Skrip untuk Tab (Drive & Forms) ---
+        function setupTabs(tabContainerId, panelContainerId) {
+            const tabButtons = document.querySelectorAll(`#${tabContainerId} .tab-btn`);
+            const tabPanels = document.querySelectorAll(`#${panelContainerId} .tab-content`);
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTab = button.getAttribute('data-tab');
+
+                    // Nonaktifkan semua tombol & panel
+                    tabButtons.forEach(btn => btn.classList.remove('active', 'text-slate-800'));
+                    tabPanels.forEach(panel => panel.classList.add('hidden'));
+
+                    // Aktifkan tombol & panel yang diklik
+                    button.classList.add('active', 'text-slate-800');
+                    document.getElementById(targetTab).classList.remove('hidden');
+                });
+            });
+        }
+
+        setupTabs('drive-tabs', 'drive-panels');
+        setupTabs('forms-tabs', 'forms-panels');
+
+        // --- Skrip untuk Akordion (Sheets) ---
+        const accordionButtons = document.querySelectorAll('.accordion-btn');
+
+        accordionButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('.accordion-icon');
+
+                // Tutup semua akordion lain (opsional, jika ingin satu per satu)
+                // accordionButtons.forEach(btn => {
+                //     if (btn !== button) {
+                //         btn.classList.remove('active');
+                //         btn.nextElementSibling.classList.add('hidden');
+                //         btn.querySelector('.accordion-icon').textContent = '+';
+                //     }
+                // });
+
+                // Toggle akordion yang diklik
+                button.classList.toggle('active');
+                content.classList.toggle('hidden');
+                
+                if (content.classList.contains('hidden')) {
+                    icon.textContent = '+';
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    icon.textContent = '−'; // Karakter minus
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
